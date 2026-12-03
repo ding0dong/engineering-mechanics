@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
@@ -290,6 +290,76 @@ body.nav-min .nav-toggle { margin: 0; }
   .topbar .tools { gap: 4px; flex: 0 0 auto; }
   .topbar .btn { padding: 6px 7px; font-size: 11.5px; }
 }
+
+/* ---------- 首页页脚：GitHub 地址 ---------- */
+.cover-foot {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  max-width: 940px; margin-top: 34px; padding-top: 18px;
+  border-top: 1px solid var(--line);
+  font-size: 15px; color: #64748b;
+}
+.cover-foot svg { flex: 0 0 auto; color: #475569; }
+.cover-foot .lbl { color: #94a3b8; }
+.cover-foot a {
+  color: #4338ca; font-weight: 600; text-decoration: none; word-break: break-all;
+  border-bottom: 1px dashed rgba(79, 70, 229, .4); padding-bottom: 1px;
+}
+.cover-foot a:hover { border-bottom-style: solid; color: #3730a3; }
+@media (max-width: 900px) {
+  .cover-foot { margin-top: 26px; padding-top: 14px; font-size: 13.5px; gap: 9px; }
+}
+
+/* ---------- 首页：快速入口 / 使用说明 / 页脚 ---------- */
+.cover-body { display: flex; align-items: flex-start; gap: 26px; }
+.cover-body .fw { flex: 1 1 auto; min-width: 0; max-width: 940px; }
+.quick { flex: 0 0 214px; display: flex; flex-direction: column; gap: 10px; }
+.qcard {
+  display: block; padding: 12px 14px; border: 1px solid #e8eef8; border-radius: 12px;
+  background: #fff; text-decoration: none;
+  transition: transform .15s, box-shadow .15s, border-color .15s;
+}
+.qcard b { display: block; font-size: 14px; font-weight: 600; color: #1e293b; letter-spacing: .01em; }
+.qcard span { display: block; margin-top: 5px; font-size: 11.5px; color: #94a3b8; }
+.qcard:hover { transform: translateY(-1px); border-color: #c7d2fe; box-shadow: 0 8px 20px -14px rgba(15, 23, 42, .5); }
+.qcard.on { background: linear-gradient(135deg, #4f46e5, #7c3aed); border-color: transparent; box-shadow: 0 10px 24px -16px rgba(79, 70, 229, .9); }
+.qcard.on b { color: #fff; }
+.qcard.on span { color: rgba(255, 255, 255, .74); }
+
+.usage {
+  margin-top: 18px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid #eef2f9; background: #f8fafd;
+  font-size: 12px; line-height: 1.75; color: #7b899e;
+}
+.usage b { margin-right: 10px; color: #64748b; font-weight: 600; }
+
+.cover-foot {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--line);
+  font-size: 14px; color: #8593a8;
+}
+.foot-main { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 0 1 auto; }
+.foot-main svg { flex: 0 0 auto; color: #475569; }
+.foot-main a {
+  color: #4338ca; font-weight: 600; text-decoration: none; word-break: break-all;
+  border-bottom: 1px dashed rgba(79, 70, 229, .4);
+}
+.foot-main a:hover { border-bottom-style: solid; }
+.dev { flex: 1 1 100%; margin-top: 2px; font-size: 12.5px; color: #94a3b8; letter-spacing: .02em; }
+
+@media (max-width: 900px) {
+  .cover-body { flex-direction: column; gap: 14px; }
+  .quick { flex: none; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .qcard { padding: 10px 12px; }
+  .qcard b { font-size: 13px; }
+  .qcard span { margin-top: 3px; font-size: 11px; }
+  .usage { margin-top: 14px; padding: 9px 11px; font-size: 11.5px; }
+  .cover-foot { margin-top: 16px; padding-top: 13px; gap: 10px; font-size: 12.5px; }
+  .foot-main a { font-size: 12.5px; }
+  .dev { font-size: 11.5px; }
+}
+@media (max-width: 560px) {
+  .foot-main { flex: 1 1 100%; }
+}
 </style>
 </head>
 <body>
@@ -337,9 +407,26 @@ body.nav-min .nav-toggle { margin: 0; }
       <div class="cover" id="cover">
         <h2>工程力学：空间力系与重心</h2>
         <div class="rule"></div>
-        <div class="fw">
-          <div class="fw-h">本章主线公式</div>
-          <div id="mathRows"></div>
+        <div class="cover-body">
+          <div class="fw">
+            <div class="fw-h">本章主线公式</div>
+            <div id="mathRows"></div>
+          </div>
+          <div class="quick">
+            <a class="qcard on" href="#i1"><b>开始 · 力的投影</b><span>5.2 直接法 / 二次投影</span></a>
+            <a class="qcard" href="#i3"><b>空间平衡</b><span>5.4 支架 吊装 轴系</span></a>
+            <a class="qcard" href="#i9"><b>重心</b><span>5.5 组合体 稳定性</span></a>
+            <a class="qcard" href="#i15"><b>自由探索</b><span>捏形状 任意施力</span></a>
+          </div>
+        </div>
+        <div class="usage">
+          <b>使用说明</b>左侧目录选场景 · 右侧滑块调参数 · 3D 拖动旋转、滚轮缩放 · 底部「实时计算结果」对照公式 · 顶部切换标准 / 高清与全屏 · ← → 键切换场景
+        </div>
+        <div class="cover-foot">
+          <div class="foot-main">
+            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+            <a href="https://github.com/ding0dong/engineering-mechanics" target="_blank" rel="noopener noreferrer">github.com/ding0dong/engineering-mechanics</a>
+          </div>
         </div>
       </div>
     </div>
@@ -629,7 +716,7 @@ window.addEventListener('load', function () { renderAll(); });
     if (ax === 'x') v.poly([{ x: 0, y: -PZ, z: -PZ }, { x: 0, y: PZ, z: -PZ }, { x: 0, y: PZ, z: PZ }, { x: 0, y: -PZ, z: PZ }], { fill: planeCol, stroke: 'rgba(124,58,237,.3)', dash: [6, 6], w: 1 });
     if (ax === 'y') v.poly([{ x: -PZ, y: 0, z: -PZ }, { x: PZ, y: 0, z: -PZ }, { x: PZ, y: 0, z: PZ }, { x: -PZ, y: 0, z: PZ }], { fill: planeCol, stroke: 'rgba(124,58,237,.3)', dash: [6, 6], w: 1 });
 
-    const kf = 1.15 / Math.max(s.F, 1e-9);
+    const kf = 0.10;                    // 固定比例尺：力越大箭头越长
     const A = d.r;
     const Fd = mul(d.Fv, kf);
     const Aend = add(A, Fd);
@@ -660,8 +747,9 @@ window.addEventListener('load', function () { renderAll(); });
     // 力矩矢
     const Mu = unit(d.M);
     if (len(d.M) > 1e-6) {
-      v.dblArrow(O, mul(Mu, 0.9), { color: '#7c3aed', w: 2.6 });
-      const lp = mul(Mu, 1.0);
+      const ML = clamp(len(d.M) * 0.10, 0.2, 2.4);   // 力矩矢长度随 |M| 变化
+      v.dblArrow(O, mul(Mu, ML), { color: '#7c3aed', w: 2.6 });
+      const lp = mul(Mu, ML * 1.12);
       v.text(lp, 'M', { color: '#6d28d9', size: 13, bold: true, dx: -1, dy: -2 });
       v.text(lp, 'O', { color: '#6d28d9', size: 9.5, bold: true, dx: 9, dy: 4 });
     }
@@ -906,7 +994,7 @@ window.addEventListener('load', function () { renderAll(); });
           equip.position.set(x - pivot[0], 0.045, z - pivot[1]);
 
           // 反力箭头
-          const k = 0.95 / Math.max(W, 1);
+          const k = 0.95 / 24;               // 固定比例尺：支反力越大箭头越长
           N.forEach((v, i) => {
             const p = P[i];
             const rr0 = Math.hypot(p[0], p[1]) || 1;
@@ -925,9 +1013,10 @@ window.addEventListener('load', function () { renderAll(); });
           });
 
           // 荷载箭头
-          const top = new V3(x, 0.68, z);
+          const loadLen = 0.25 + W * 0.014;  // 荷载箭头长度随 W 变化
+          const top = new V3(x, 0.10 + loadLen, z);
           loadArrow.place(top, new V3(x, 0.10, z), 0.026);
-          lW.pos.set(x + 0.13, 0.42, z);
+          lW.pos.set(x + 0.13, 0.10 + loadLen * 0.55, z);
 
           // 重心投影
           ring.position.set(x, 0.02, z);
@@ -1685,15 +1774,15 @@ function makeRod(color, radius) {
           const neg = minT < -1e-6;
           const ok = !over && !neg;
 
-          const kA = 0.30 / Math.max(maxT, 1);
+          const kA = 0.010;                  // 固定比例尺：推力越大箭头越长
           P.forEach(function (p, i) {
             const a = arrows[i];
             const on = T[i] > 1e-6;
             const s = new V3(p[0], HY + 0.10, p[1]);
-            const e = new V3(p[0], HY + 0.10 + Math.max(T[i], 0) * kA, p[1]);
+            const e = new V3(p[0], HY + 0.10 + Math.min(Math.max(T[i], 0) * kA, 0.9), p[1]);
             if (on) { a.place(s, e, 0.016); a.visible = true; } else a.visible = false;
             a.userData.mat.color.setHex(T[i] > st.Tmax + 1e-6 ? 0xef4444 : 0x0ea5e9);
-            lT[i].pos.set(p[0], HY + 0.26 + Math.max(T[i], 0) * kA, p[1]);
+            lT[i].pos.set(p[0], HY + 0.26 + Math.min(Math.max(T[i], 0) * kA, 0.9), p[1]);
             lT[i].el.textContent = 'T' + (i + 1) + ' = ' + T[i].toFixed(1);
             lT[i].el.style.color = T[i] > st.Tmax + 1e-6 ? '#be123c' : '#0369a1';
           });
@@ -1888,7 +1977,7 @@ function makeRod(color, radius) {
           };
 
           // 视觉
-          const kf = 0.62 / Math.max(Ft1, Ft2, 1);
+          const kf = 0.047;                  // 固定比例尺：齿轮力越大箭头越长
           const p1 = new V3(X1, 0, 0), p2 = new V3(X2, 0, 0);
           a1.a.place(p1, new V3(X1 + F1.x * kf, 0, 0), 0.016);
           a1.r.place(p1, new V3(X1, F1.y * kf, 0), 0.016);
@@ -1897,7 +1986,7 @@ function makeRod(color, radius) {
           a2.r.place(p2, new V3(X2, F2.y * kf, 0), 0.016);
           a2.t.place(p2, new V3(X2, 0, F2.z * kf), 0.016);
 
-          const kR = 0.55 / Math.max(Math.abs(Ay), Math.abs(Az), Math.abs(By), Math.abs(Bz), 1);
+          const kR = kf * 1.5;               // 轴承反力与齿轮力同比例
           aAy.place(new V3(XA, 0, 0), new V3(XA, Ay * kR, 0), 0.018);
           aAz.place(new V3(XA, 0, 0), new V3(XA, 0, Az * kR), 0.018);
           aBy.place(new V3(XB, 0, 0), new V3(XB, By * kR, 0), 0.018);
@@ -2073,17 +2162,17 @@ function makeRod(color, radius) {
     }
 
     if (s.showFbd) {
-      const kmax = Math.max(Math.abs(d.FC), Math.abs(d.FA), Math.abs(d.FB), d.P) || 1;
-      const sc = 2.1 / kmax;
+      const sc = 0.105;                 // 固定比例尺：力越大箭头越长
+      const capF = function (v) { return Math.min(Math.abs(v) * sc, 3.0); };
       const nC = { x: d.ux * d.ca, y: d.uy * d.ca, z: d.sa };
-      v.arrow(O, mul(nC, d.FC * sc), { color: '#059669', w: 2.8, head: 12, label: 'FC' });
+      v.arrow(O, mul(nC, capF(d.FC)), { color: '#059669', w: 2.8, head: 12, label: 'FC' });
       const sA = d.FA < 0 ? 1 : -1;
-      v.arrow(O, mul({ x: sA, y: 0, z: 0 }, Math.abs(d.FA) * sc),
+      v.arrow(O, mul({ x: sA, y: 0, z: 0 }, capF(d.FA)),
         { color: d.FA < 0 ? '#dc2626' : '#059669', w: 2.8, head: 12, label: 'FA' });
       const sB = d.FB >= 0 ? 1 : -1;
-      v.arrow(O, mul({ x: 0, y: sB, z: 0 }, Math.abs(d.FB) * sc),
+      v.arrow(O, mul({ x: 0, y: sB, z: 0 }, capF(d.FB)),
         { color: d.FB < 0 ? '#dc2626' : '#059669', w: 2.8, head: 12, label: 'FB', ldx: -14, ldy: 4 });
-      v.arrow(O, mul({ x: 0, y: 0, z: -1 }, d.P * sc), { color: '#dc2626', w: 2.4, head: 11 });
+      v.arrow(O, mul({ x: 0, y: 0, z: -1 }, capF(d.P)), { color: '#dc2626', w: 2.4, head: 11 });
     }
 
     v.text(O, 'O', { dx: -13, dy: 13, color: '#334155', size: 12.5, bold: true });
@@ -5456,6 +5545,84 @@ window.addEventListener('load', function () { renderAll(); });
   }
 </script>
 
+<script type="text/plain" class="dsh-common" data-key="editor-js">
+/* ===== 数值可直接编辑：点数值 → 输入框 ===== */
+(function () {
+  if (window.__DSH_EDIT__) return;
+  window.__DSH_EDIT__ = true;
+
+  var st = document.createElement('style');
+  st.textContent = '.dsh-num{width:4.8em;padding:0 2px;font:inherit;font-weight:600;text-align:right;' +
+    'color:#4338ca;background:#fff;border:1px solid #c7d2fe;border-radius:4px;outline:none}' +
+    '.dsh-num::-webkit-outer-spin-button,.dsh-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}' +
+    '.dsh-num{-moz-appearance:textfield}';
+  document.head.appendChild(st);
+
+  function toNum(v) {
+    var n = parseFloat(String(v).replace(/[^0-9.\-+eE]/g, ''));
+    return isFinite(n) ? n : null;
+  }
+  function commit(slider, val) {
+    if (!slider || val == null || !isFinite(val)) return;
+    var min = slider.min !== '' ? parseFloat(slider.min) : -Infinity;
+    var max = slider.max !== '' ? parseFloat(slider.max) : Infinity;
+    var step = slider.step !== '' ? parseFloat(slider.step) : 0;
+    val = Math.max(min, Math.min(max, val));
+    if (step > 0) val = Math.round(val / step) * step;
+    slider.value = String(val);
+    slider.dispatchEvent(new Event('input', { bubbles: true }));
+    slider.dispatchEvent(new Event('change', { bubbles: true }));
+    try { if (typeof syncValues === 'function') syncValues(); } catch (e) { }
+  }
+  function openEditor(chip) {
+    if (chip.querySelector('input')) return;
+    var ctrl = chip.closest('.ctrl');
+    if (!ctrl) return;
+    var slider = ctrl.querySelector('input[type=range]');
+    if (!slider) return;
+    var cur = toNum(slider.value);
+    var inp = document.createElement('input');
+    inp.type = 'number';
+    inp.className = 'dsh-num';
+    inp.value = cur == null ? '' : String(cur);
+    if (slider.min !== '') inp.min = slider.min;
+    if (slider.max !== '') inp.max = slider.max;
+    if (slider.step !== '') inp.step = slider.step;
+    chip.innerHTML = '';
+    chip.appendChild(inp);
+    inp.focus();
+    inp.select();
+    var finished = false;
+    function restore() { if (inp.parentNode) inp.parentNode.removeChild(inp); }
+    function done(ok) {
+      if (finished) return;
+      finished = true;
+      var v = toNum(inp.value);
+      restore();
+      if (ok) commit(slider, v);
+    }
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); done(true); }
+      else if (e.key === 'Escape') { e.preventDefault(); restore(); }
+    });
+    inp.addEventListener('blur', function () { done(true); });
+  }
+
+  document.addEventListener('click', function (e) {
+    var chip = e.target.closest && e.target.closest('.ctrl .ct b, .ctrl .v, .ct b');
+    if (!chip || chip.querySelector('input')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    openEditor(chip);
+  }, true);
+
+  document.addEventListener('mouseover', function (e) {
+    var chip = e.target.closest && e.target.closest('.ctrl .ct b, .ctrl .v, .ct b');
+    if (chip && !chip.querySelector('input')) chip.title = '点击可直接输入数值';
+  }, true);
+})();
+</script>
+
 <script type="text/plain" class="dsh-common" data-key="embed-css">
 /* ===== 合集嵌入模式：去掉各程序自带顶栏，交给合集外壳统一 ===== */
 html.dsh-embed body { overflow: hidden; }
@@ -6509,7 +6676,8 @@ html.dsh-embed .panel { border-radius: 12px; }
   var katexJsTag = function () {
     return '<script>' + esc(asset('katex-js')) + '<\/script>\n' +
       '<script>' + esc(asset('tex-js')) + '<\/script>\n' +
-      '<script>' + esc(asset('embed-js')) + '<\/script>';
+      '<script>' + esc(asset('embed-js')) + '<\/script>\n' +
+      '<script>' + esc(common('editor-js')) + '<\/script>';
   };
 
   window.__buildPage = function (app, start) {
